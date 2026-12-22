@@ -16,74 +16,43 @@
   .text{font-size:1.6rem;line-height:2.4}
   .w{cursor:pointer;border-bottom:1px dotted #8a5a2b}
   .w:hover{background:#ffe9b5}
-  #gloss{min-height:3em;direction:ltr;text-align:center;font-family:sans-serif;margin:10px;padding:8px;background:#fff;border-radius:8px}
-  .opt{display:block;width:100%;margin:6px 0;direction:ltr;font-family:sans-serif}
+  #gloss{min-height:3em;text-align:center;margin:10px;padding:8px;background:#fff;border-radius:8px}
+  .opt{display:block;width:100%;margin:6px 0}
   .ok{background:#bde5b8!important;color:#000!important}.bad{background:#f2b8b5!important;color:#000!important}
-  .sec{background:#fff;border-radius:8px;padding:12px;margin:10px 0;box-shadow:0 1px 4px #0002}.he{font-size:1.3rem;line-height:2}.en{direction:ltr;text-align:left;font-family:sans-serif;color:#444;font-size:.95rem}.ctl{text-align:center}.ctl input,.ctl select{font:inherit;padding:6px}.tr{direction:ltr;font-family:sans-serif;color:#555;text-align:left}
+  .sec{background:#fff;border-radius:8px;padding:12px;margin:10px 0;box-shadow:0 1px 4px #0002}.he{font-size:1.3rem;line-height:2}.en{direction:ltr;text-align:left;font-family:sans-serif;color:#444;font-size:.95rem}.ctl{text-align:center}.ctl input,.ctl select{font:inherit;padding:6px}.tr{color:#555;text-align:right}
 </style>
 </head>
 <body>
-<header><h1>📖 לימוד גמרא בבלי — Learn Talmud Bavli</h1></header>
+<header><h1>📖 לימוד גמרא בבלי</h1></header>
 <nav>
-  <button data-t="daf" class="active">Daf + Rashi + Tosafot / דף</button>
-  <button data-t="read">Reading / קריאה</button>
-  <button data-t="cards">Flashcards / כרטיסיות</button>
-  <button data-t="quiz">Quiz / חידון</button>
+  <button data-t="daf" class="active">דף עם רש״י ותוספות</button>
+  <button data-t="read">קריאה</button>
+  <button data-t="cards">כרטיסיות</button>
+  <button data-t="quiz">חידון</button>
 </nav>
 <main id="app"></main>
 <script>
 // Core Aramaic/Talmudic vocabulary: [term, English meaning, example phrase]
 const VOCAB=[
-["מאי","what","מאי טעמא — what is the reason?"],
-["היינו","that is (the same as)","היינו הך — it's the same thing"],
-["תנו רבנן","our Rabbis taught (a baraita follows)",""],
-["תנן","we learned in the Mishnah",""],
-["קא משמע לן","it teaches us (a novel point)",""],
-["מנא הני מילי","from where are these things derived?",""],
-["אמר רב","Rav said","אמר רב יהודה אמר רב"],
-["איבעיא להו","a question was raised","" ],
-["תיקו","let it stand (unresolved)","" ],
-["פשיטא","obvious!","" ],
-["מהו","what is the law?","" ],
-["אלא","but rather / however","" ],
-["הכי קאמר","this is what it means","" ],
-["תיובתא","a refutation","" ],
-["שמע מינה","learn from this","" ],
-["דכתיב","as it is written","" ],
-["קסבר","he holds (the opinion)","" ],
-["אי","if","אי הכי — if so" ],
-["לימא","shall we say?","" ],
-["מתניתין","our Mishnah","" ],
-["גמרא","Gemara — study / tradition","" ],
-["הלכתא","the halacha (ruling)","" ],
-["אסור","forbidden","" ],
-["מותר","permitted","" ],
-["חייב","obligated / liable","" ],
-["פטור","exempt","" ],
-["טמא","ritually impure","" ],
-["טהור","ritually pure","" ],
-["כשר","fit / kosher","" ],
-["פסול","unfit / disqualified","" ],
-["דאורייתא","from the Torah (biblical)","" ],
-["דרבנן","from the Rabbis (rabbinic)","" ],
-["בעי","he asked / wants","" ],
-["מיתיבי","they objected (from a source)","" ],
-["אמאי","why?","" ],
-["כלומר","that is to say","" ],
-["שני","different / other (sometimes: answer)","" ],
-["אלמא","evidently","" ],
-["ודאי","certainly","" ],
-["ספק","doubt","" ],
+["מאי","מה"],["היינו","זהו, זה אותו דבר"],["תנו רבנן","שנו חכמים (מובאת ברייתא)"],["תנן","שנינו במשנה"],
+["קא משמע לן","השמיע לנו חידוש"],["מנא הני מילי","מנין לנו דברים אלו?"],["אמר רב","רב אמר"],["איבעיא להו","שאלה שנשאלה"],
+["תיקו","יעמוד השאלה בלא הכרעה"],["פשיטא","פשוט! ברור מאליו"],["מהו","מה הדין?"],["אלא","אלא, אולם"],
+["הכי קאמר","כך הוא אומר, כך כוונתו"],["תיובתא","הוכחה נגד, ראיה לסתור"],["שמע מינה","למד מכאן"],["דכתיב","שכתוב"],
+["קסבר","סבור, הוא סובר"],["אי","אם"],["לימא","האם נאמר?"],["מתניתין","המשנה שלנו"],["גמרא","לימוד, מסורת"],
+["הלכתא","ההלכה, הפסק"],["אסור","אסור"],["מותר","מותר"],["חייב","מחויב, חייב בתשלום"],["פטור","פטור, אינו חייב"],
+["טמא","טמא"],["טהור","טהור"],["כשר","ראוי, כשר"],["פסול","אינו ראוי, פסול"],["דאורייתא","מן התורה"],["דרבנן","מדברי חכמים"],
+["בעי","שאל, רוצה"],["מיתיבי","הקשו מברייתא"],["אמאי","מדוע?"],["כלומר","זאת אומרת"],["שני","שונה; (לעתים: תירוץ)"],
+["אלמא","מכאן, משמע"],["ודאי","בוודאי"],["ספק","ספק"],
 ];
 
 // Mishnah Berakhot 1:1 with word glosses (Mishnah Hebrew; opening of Bavli)
 const TEXT=[
-["מֵאֵימָתַי","from when"],["קוֹרִין","do we read"],["אֶת","—"],["שְׁמַע","the Shema"],["בָּעַרְבִית","in the evening"],
-["מִשָּׁעָה","from the hour"],["שֶׁהַכֹּהֲנִים","that the priests"],["נִכְנָסִים","enter (become fit)"],["לֶאֱכֹל","to eat"],["בִּתְרוּמָתָן","their terumah"],
-["עַד","until"],["סוֹף","end of"],["הָאַשְׁמוּרָה","the watch"],["הָרִאשׁוֹנָה","the first"],
-["דִּבְרֵי","the words of"],["רַבִּי","Rabbi"],["אֱלִיעֶזֶר","Eliezer"],
+["מֵאֵימָתַי","מאיזה זמן"],["קוֹרִין","קוראים"],["אֶת","—"],["שְׁמַע","קריאת שמע"],["בָּעַרְבִית","בערב"],
+["מִשָּׁעָה","מהשעה"],["שֶׁהַכֹּהֲנִים","שהכהנים"],["נִכְנָסִים","נכנסים (נעשים ראויים)"],["לֶאֱכֹל","לאכול"],["בִּתְרוּמָתָן","בתרומתם"],
+["עַד","עד"],["סוֹף","סוף"],["הָאַשְׁמוּרָה","האשמורת (שליש הלילה)"],["הָרִאשׁוֹנָה","הראשונה"],
+["דִּבְרֵי","דברי"],["רַבִּי","רבי"],["אֱלִיעֶזֶר","אליעזר"],
 ];
-const TEXT_TR="From when may one recite the Shema in the evening? From the time the priests enter to eat their terumah, until the end of the first watch — the words of Rabbi Eliezer. (Berakhot 2a)";
+const TEXT_TR="מאיזה זמן קוראים את שמע בערבית? משעה שהכהנים נכנסים לאכול בתרומתם, עד סוף האשמורת הראשונה, דברי רבי אליעזר. (ברכות ב ע״א)";
 
 const app=document.getElementById("app");
 const store=JSON.parse(localStorage.getItem("gemara")||'{"known":{}}');
@@ -92,20 +61,20 @@ const shuffle=a=>[...a].sort(()=>Math.random()-.5);
 
 function read(){
   app.innerHTML=`<div class="card"><div class="text">${TEXT.map((w,i)=>`<span class="w" data-i="${i}">${w[0]}</span>`).join(" ")}</div>
-  <div id="gloss">Click a word / לחץ על מילה</div>
+  <div id="gloss">לחץ על מילה</div>
   <div class="tr">${TEXT_TR}</div></div>`;
   app.querySelectorAll(".w").forEach(s=>s.onclick=()=>gloss.textContent=s.textContent+" = "+TEXT[s.dataset.i][1]);
 }
 
 function cards(){
   let pool=VOCAB.filter(v=>!store.known[v[0]]);
-  if(!pool.length){app.innerHTML=`<div class="card">🎉 All words learned!<br><button id=r>Reset</button></div>`;
+  if(!pool.length){app.innerHTML=`<div class="card">🎉 כל המילים נלמדו!<br><button id=r>איפוס</button></div>`;
     r.onclick=()=>{store.known={};save();cards()};return}
   const v=pool[Math.floor(Math.random()*pool.length)];
-  app.innerHTML=`<div class="card"><div>${Object.keys(store.known).length}/${VOCAB.length} known</div>
-  <div class="big">${v[0]}</div><div id="a" style="direction:ltr;min-height:3em"></div>
-  <button id="s">Show / הצג</button> <button id="k">✔ Know</button> <button id="n">✘ Again</button></div>`;
-  s.onclick=()=>a.innerHTML=`<b>${v[1]}</b><br>${v[2]}`;
+  app.innerHTML=`<div class="card"><div>${Object.keys(store.known).length}/${VOCAB.length} ידועות</div>
+  <div class="big">${v[0]}</div><div id="a" style="min-height:3em"></div>
+  <button id="s">הצג</button> <button id="k">✔ יודע</button> <button id="n">✘ שוב</button></div>`;
+  s.onclick=()=>a.innerHTML=`<b>${v[1]}</b>`;
   k.onclick=()=>{store.known[v[0]]=1;save();cards()};
   n.onclick=cards;
 }
@@ -114,7 +83,7 @@ let score=0,total=0;
 function quiz(){
   const v=VOCAB[Math.floor(Math.random()*VOCAB.length)];
   const opts=shuffle([v,...shuffle(VOCAB.filter(x=>x!==v)).slice(0,3)]);
-  app.innerHTML=`<div class="card"><div>Score: ${score}/${total}</div><div class="big">${v[0]}</div>
+  app.innerHTML=`<div class="card"><div>ניקוד: ${score}/${total}</div><div class="big">${v[0]}</div>
   ${opts.map((o,i)=>`<button class="opt" data-i="${i}">${o[1]}</button>`).join("")}</div>`;
   app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
     const right=opts[b.dataset.i]===v;total++;if(right)score++;
@@ -125,16 +94,18 @@ function quiz(){
 }
 
 
-const SEDERS={"מועד — Moed":{Shabbat:"157b",Eruvin:"105a",Pesachim:"121b","Rosh Hashanah":"35a",Yoma:"88a",Sukkah:"56b",Beitzah:"40b",Taanit:"31a",Megillah:"32a","Moed Katan":"29a",Chagigah:"27a"},
-"נשים — Nashim":{Yevamot:"122b",Ketubot:"112b",Nedarim:"91b",Nazir:"66b",Sotah:"49b",Gittin:"90b",Kiddushin:"82b"},
-"נזיקין — Nezikin":{"Bava Kamma":"119b","Bava Metzia":"119a","Bava Batra":"176b",Sanhedrin:"113b",Makkot:"24b",Shevuot:"49b","Avodah Zarah":"76b",Horayot:"14a"}};
+const SEDERS={"מועד":{Shabbat:"157b",Eruvin:"105a",Pesachim:"121b","Rosh Hashanah":"35a",Yoma:"88a",Sukkah:"56b",Beitzah:"40b",Taanit:"31a",Megillah:"32a","Moed Katan":"29a",Chagigah:"27a"},
+"נשים":{Yevamot:"122b",Ketubot:"112b",Nedarim:"91b",Nazir:"66b",Sotah:"49b",Gittin:"90b",Kiddushin:"82b"},
+"נזיקין":{"Bava Kamma":"119b","Bava Metzia":"119a","Bava Batra":"176b",Sanhedrin:"113b",Makkot:"24b",Shevuot:"49b","Avodah Zarah":"76b",Horayot:"14a"}};
+const HEB={Shabbat:"שבת",Eruvin:"עירובין",Pesachim:"פסחים","Rosh Hashanah":"ראש השנה",Yoma:"יומא",Sukkah:"סוכה",Beitzah:"ביצה",Taanit:"תענית",Megillah:"מגילה","Moed Katan":"מועד קטן",Chagigah:"חגיגה",Yevamot:"יבמות",Ketubot:"כתובות",Nedarim:"נדרים",Nazir:"נזיר",Sotah:"סוטה",Gittin:"גיטין",Kiddushin:"קידושין","Bava Kamma":"בבא קמא","Bava Metzia":"בבא מציעא","Bava Batra":"בבא בתרא",Sanhedrin:"סנהדרין",Makkot:"מכות",Shevuot:"שבועות","Avodah Zarah":"עבודה זרה",Horayot:"הוריות"};
 const LAST=Object.assign({},...Object.values(SEDERS));
 const dafNum=d=>parseInt(d)*2-(d.endsWith("a")?1:0);
 const numDaf=n=>Math.floor((n+1)/2)+(n%2?"a":"b");
 const clean=h=>String(h||"").replace(/<(?!\/?(b|i|small|big|strong|em|br)\b)[^>]*>/gi,"");
 const flat=a=>Array.isArray(a)?a.flatMap(flat):(a?[a]:[]);
 const API="https://www.sefaria.org/api/texts/";
-let dafState={t:"Berakhot",d:"2a",view:"Gemara"};
+const VIEWS={"גמרא":"","רש״י":"Rashi on ","תוספות":"Tosafot on ","ביאור":"Steinsaltz on "};
+let dafState={t:"Berakhot",d:"2a",view:"גמרא"};
 
 async function fetchRef(ref){
   const r=await fetch(API+encodeURIComponent(ref.replace(/ /g,"_"))+"?context=0&commentary=0");
@@ -144,28 +115,28 @@ async function fetchRef(ref){
 }
 async function daf(){
   const st=dafState;
-  app.innerHTML=`<div class="ctl"><select id="tr">${Object.entries(SEDERS).map(([g,o])=>`<optgroup label="${g}">${Object.keys(o).map(t=>`<option ${t==st.t?"selected":""}>${t} (${o[t]})</option>`).join("")}</optgroup>`).join("")}</select>
+  app.innerHTML=`<div class="ctl"><select id="tr">${Object.entries(SEDERS).map(([g,o])=>`<optgroup label="${g}">${Object.keys(o).map(t=>`<option value="${t}" ${t==st.t?"selected":""}>${HEB[t]} (${o[t]})</option>`).join("")}</optgroup>`).join("")}</select>
   <input id="dd" value="${st.d}" size="4" title="e.g. 2a">
-  <button id="go">Go</button> <button id="pv">◀ Prev</button> <button id="nx">Next ▶</button></div>
-  <div class="ctl" style="margin-top:8px">${["Gemara","Rashi","Tosafot"].map(v=>`<button class="v ${v==st.view?"active":""}" data-v="${v}">${v}</button>`).join("")}</div>
-  <div id="out">Loading…</div>`;
-  const cur=()=>tr.value.replace(/ \(.*\)$/,"");
+  <button id="go">עבור</button> <button id="pv">▶ הקודם</button> <button id="nx">הבא ◀</button></div>
+  <div class="ctl" style="margin-top:8px">${Object.keys(VIEWS).map(v=>`<button class="v ${v==st.view?"active":""}" data-v="${v}">${v}</button>`).join("")}</div>
+  <div id="out">טוען…</div>`;
+  const cur=()=>tr.value;
   go.onclick=()=>{st.t=cur();st.d=dd.value.trim().toLowerCase();
-    if(!/^\d+[ab]$/.test(st.d)||dafNum(st.d)<3||dafNum(st.d)>dafNum(LAST[st.t])){alert("Valid range: 2a – "+LAST[st.t]);st.d="2a"}daf()};
+    if(!/^\d+[ab]$/.test(st.d)||dafNum(st.d)<3||dafNum(st.d)>dafNum(LAST[st.t])){alert("טווח תקין: 2a עד "+LAST[st.t]);st.d="2a"}daf()};
   const step=k=>()=>{st.t=cur();const n=Math.min(Math.max(dafNum(dd.value.trim().toLowerCase())+k,3),dafNum(LAST[st.t]));st.d=numDaf(n);daf()};
   pv.onclick=step(-1);nx.onclick=step(1);
   tr.onchange=()=>{dd.value="2a"};
   app.querySelectorAll(".v").forEach(b=>b.onclick=()=>{st.view=b.dataset.v;daf()});
-  const prefix={Gemara:"",Rashi:"Rashi on ",Tosafot:"Tosafot on "}[st.view];
+  const prefix=VIEWS[st.view];
   try{
-    const {he,en}=await fetchRef(`${prefix}${st.t} ${st.d}`);
-    const H=Array.isArray(he)?he:[he],E=Array.isArray(en)?en:[en];
+    const {he}=await fetchRef(`${prefix}${st.t} ${st.d}`);
+    const H=Array.isArray(he)?he:[he];
     out.innerHTML=H.map((h,i)=>{
-      const hs=flat(h),es=flat(E[i]);
+      const hs=flat(h);
       if(!hs.length)return"";
-      return hs.map((x,j)=>`<div class="sec"><div class="he">${clean(x)}</div>${es[j]?`<div class="en">${clean(es[j])}</div>`:""}</div>`).join("");
-    }).join("")||"No text found for this page / commentary.";
-  }catch(e){out.textContent="Could not load ("+e.message+"). Internet access to sefaria.org is required; check tractate/daf (e.g. 2a).";}
+      return hs.map((x,j)=>`<div class="sec"><div class="he">${clean(x)}</div></div>`).join("");
+    }).join("")||"לא נמצא טקסט לדף או לפירוש זה.";
+  }catch(e){out.textContent="לא ניתן לטעון ("+e.message+"). נדרש חיבור לאינטרנט, ויש לוודא שהמסכת והדף נכונים (למשל 2a).";}
 }
 const tabs={daf,read,cards,quiz};
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
